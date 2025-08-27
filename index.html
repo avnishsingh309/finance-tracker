@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Personal Finance Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Personal Finance Tracker</h1>
+      <p class="sub">Track income, expenses, and visualize your spending — fast & beautiful.</p>
+    </header>
+
+    <section class="balance-card card">
+      <div class="balance-left">
+        <h2>Current Balance</h2>
+        <div id="balance" class="balance-value">₹0</div>
+        <div class="small">Income: <span id="total-income">₹0</span> • Expenses: <span id="total-expense">₹0</span></div>
+      </div>
+      <div class="balance-right">
+        <button id="seedDataBtn" class="btn ghost">Seed Sample Data</button>
+        <button id="exportCsv" class="btn">Export CSV</button>
+      </div>
+    </section>
+
+    <section class="forms card">
+      <form id="transaction-form" class="form">
+        <div class="row">
+          <input id="description" placeholder="Description (e.g., Groceries)" required />
+          <select id="category">
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Bills">Bills</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Salary">Salary</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <input id="amount" placeholder="Amount (use negative for expense, positive for income)" required />
+          <input id="date" type="date" />
+        </div>
+
+        <div class="row actions">
+          <button type="submit" class="btn">Add Transaction</button>
+          <button type="button" id="clearAll" class="btn ghost">Clear All</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="filters card">
+      <input id="search" placeholder="Search description..." />
+      <select id="filterCategory">
+        <option value="">All categories</option>
+        <option>Food</option>
+        <option>Transport</option>
+        <option>Bills</option>
+        <option>Shopping</option>
+        <option>Salary</option>
+        <option>Other</option>
+      </select>
+      <input id="fromDate" type="date" />
+      <input id="toDate" type="date" />
+      <button id="applyFilter" class="btn small">Apply</button>
+      <button id="resetFilter" class="btn ghost small">Reset</button>
+    </section>
+
+    <section class="content">
+      <div class="left">
+        <div class="list card">
+          <h3>Transactions</h3>
+          <ul id="transactions"></ul>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="chart card">
+          <h3>Expenses by Category</h3>
+          <canvas id="pieChart" height="220"></canvas>
+        </div>
+
+        <div class="chart card">
+          <h3>Spending Over Time</h3>
+          <canvas id="lineChart" height="220"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">Made with ❤️ • Dynamic, responsive & localStorage-powered</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
